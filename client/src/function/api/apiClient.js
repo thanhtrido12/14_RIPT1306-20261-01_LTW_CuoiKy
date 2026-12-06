@@ -1,4 +1,4 @@
-import { getStoredToken } from '../utils/authStorage'
+import { AUTH_EXPIRED_EVENT, getStoredToken } from '../utils/authStorage'
 
 export async function apiRequest(path, options = {}) {
   const token = getStoredToken()
@@ -11,6 +11,10 @@ export async function apiRequest(path, options = {}) {
       ...options.headers,
     },
   })
+
+  if (response.status === 401 && token && !path.startsWith('/api/auth/')) {
+    window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT))
+  }
 
   const responseText = response.status === 204 ? '' : await response.text()
   let payload = null

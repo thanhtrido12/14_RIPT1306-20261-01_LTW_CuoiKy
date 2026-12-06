@@ -1,4 +1,5 @@
 const AUTH_KEYS = ['exam-user', 'exam-token']
+export const AUTH_EXPIRED_EVENT = 'auth:expired'
 
 export function getStoredAuth() {
   for (const key of AUTH_KEYS) {
