@@ -24,7 +24,7 @@ Trong trang giảng viên, mở **Ngân hàng câu hỏi**, chọn môn học r�
 
 CSV cần có các cột `Câu hỏi`, `A`, `B`, `C`, `D`, `Đáp án đúng`; có thể thêm `Độ khó`, `Loại`, `Giải thích`.
 
-Excel `.xlsx` cần có sheet `Câu hỏi` và dùng một trong hai định dạng tiêu đề đang dùng trong các file seed:
+Excel `.xlsx` dùng trang tính đầu tiên (tên trang tính tùy ý) và một trong hai định dạng tiêu đề đang dùng trong các file seed:
 
 - Triết học: `STT`, `Chương`, `Chủ đề`, `Câu hỏi`, `A`, `B`, `C`, `D`, `Đáp án`, `Giải thích`.
 - Toán: `STT`, `Chủ đề`, `Câu hỏi`, `A`, `B`, `C`, `D`, `Đáp án đúng`, `Bạn chọn (A/B/C/D)`, `Kết quả`, `Giải thích`.
@@ -33,7 +33,7 @@ Excel `.xlsx` cần có sheet `Câu hỏi` và dùng một trong hai định d�
 
 ## Ngân hàng câu hỏi và phòng thi
 
-- Giáo viên lọc ngân hàng câu hỏi theo môn, độ khó hoặc nội dung; có thể nhập file CSV UTF-8 hoặc Excel `.xlsx` sau khi chọn môn học. CSV cần có các cột `Câu hỏi`, `A`, `B`, `C`, `D`, `Đáp án đúng`; có thể thêm `Độ khó`, `Loại`, `Giải thích`. Excel cần có sheet `Câu hỏi` theo một trong các mẫu bên dưới. Đáp án dùng chữ cái A-D, độ khó dùng `easy`/`medium`/`hard` hoặc Dễ/Trung bình/Khó.
+- Giáo viên lọc ngân hàng câu hỏi theo môn, độ khó hoặc nội dung; có thể nhập file CSV UTF-8 hoặc Excel `.xlsx` sau khi chọn môn học. CSV cần có các cột `Câu hỏi`, `A`, `B`, `C`, `D`, `Đáp án đúng`; có thể thêm `Độ khó`, `Loại`, `Giải thích`. Excel lấy dữ liệu từ trang tính đầu tiên (tên trang tính tùy ý) theo một trong các mẫu bên dưới. Đáp án dùng chữ cái A-D, độ khó dùng `easy`/`medium`/`hard` hoặc Dễ/Trung bình/Khó.
 - Học sinh hoặc giảng viên chọn đúng vai trò khi đăng nhập; học sinh có thể vào đề đang mở bằng mã đề.
 - Trong phòng thi, thứ tự câu hỏi và đáp án được xáo trộn theo từng lượt thi; lựa chọn và câu cần xem lại được lưu ở trình duyệt để khôi phục khi tải lại trang.
 - Bảng điểm giáo viên được phân trang và cho sắp xếp theo điểm hoặc thời gian nộp; số liệu tổng hợp được tính trên máy chủ.

@@ -398,7 +398,7 @@ export function QuestionManager() {
           <input ref={fileInputRef} type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={event => setQuestionFile(event.target.files?.[0] || null)} />
           <button className="secondary" disabled={importing || !questionFile}>{importing ? 'Đang nhập...' : 'Nhập câu hỏi'}</button>
         </div>
-        <small>Hỗ trợ CSV UTF-8 hoặc Excel (.xlsx). Excel cần sheet “Câu hỏi” theo mẫu Toán/Triết; CSV dùng các cột Câu hỏi, A, B, C, D, Đáp án đúng.</small>
+        <small>Hỗ trợ CSV UTF-8 hoặc Excel (.xlsx). Excel lấy dữ liệu từ trang tính đầu tiên (tên tùy ý) theo mẫu Toán/Triết; CSV dùng các cột Câu hỏi, A, B, C, D, Đáp án đúng.</small>
       </form>
       {error && <p className="login-error" role="alert">{error}</p>}
       {notice && <p className="success-message" role="status">{notice}</p>}

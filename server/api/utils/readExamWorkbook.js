@@ -20,8 +20,8 @@ function headersMatch(actual, expected) {
 export default async function readExamWorkbook(buffer, subjectName) {
   const workbook = new ExcelJS.Workbook()
   await workbook.xlsx.load(buffer)
-  const sheet = workbook.getWorksheet('Câu hỏi')
-  if (!sheet) throw new Error('File Excel cần có sheet tên "Câu hỏi".')
+  const sheet = workbook.worksheets[0]
+  if (!sheet) throw new Error('File Excel không có trang tính nào.')
 
   const headerRow = sheet.getRow(1)
   const actualHeaders = Array.from({ length: 11 }, (_, index) => cellText(headerRow.getCell(index + 1).value))
