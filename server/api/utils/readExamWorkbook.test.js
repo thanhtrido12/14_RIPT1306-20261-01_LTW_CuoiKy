@@ -3,9 +3,9 @@ import test from 'node:test'
 import ExcelJS from 'exceljs'
 import readExamWorkbook from './readExamWorkbook.js'
 
-async function createWorkbookBuffer(headers, row) {
+async function createWorkbookBuffer(headers, row, sheetName = 'Đề thi 1') {
   const workbook = new ExcelJS.Workbook()
-  const sheet = workbook.addWorksheet('Câu hỏi')
+  const sheet = workbook.addWorksheet(sheetName)
   sheet.addRow(headers)
   sheet.addRow(row)
   return Buffer.from(await workbook.xlsx.writeBuffer())
@@ -30,10 +30,10 @@ test('reads workbook questions with multiple correct answers', async () => {
   }])
 })
 
-test('rejects workbooks without the required question sheet', async () => {
+test('rejects a workbook whose first sheet does not contain supported headers', async () => {
   const workbook = new ExcelJS.Workbook()
   workbook.addWorksheet('Sheet1')
   const buffer = Buffer.from(await workbook.xlsx.writeBuffer())
 
-  await assert.rejects(readExamWorkbook(buffer, 'Môn học'), /sheet tên "Câu hỏi"/)
+  await assert.rejects(readExamWorkbook(buffer, 'Môn học'), /Cấu trúc cột không đúng/)
 })

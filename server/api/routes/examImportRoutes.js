@@ -10,7 +10,7 @@ import readExamWorkbook from '../utils/readExamWorkbook.js'
 const router = Router()
 
 // POST /api/exams/import?subjectId=...&title=...[&examCode=...&durationMinutes=...&maxAttempts=...]
-// Body: file .xlsx (tối đa 10 MB, sheet "Câu hỏi"). Chỉ admin.
+// Body: file .xlsx (tối đa 10 MB, câu hỏi ở trang tính đầu tiên). Chỉ admin.
 router.post(
   '/',
   auth('admin'),

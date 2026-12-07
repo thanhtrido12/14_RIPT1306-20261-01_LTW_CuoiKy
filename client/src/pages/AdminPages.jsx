@@ -519,7 +519,7 @@ export function AdminExamCatalog() {
           <input key={fileInputKey} type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={event => setImportFile(event.target.files?.[0] || null)} aria-label="File Excel đề thi" />
           <button className="primary" disabled={importing}>{importing ? 'Đang nhập...' : 'Nhập đề'}</button>
         </div>
-        <small>File .xlsx tối đa 10 MB, có sheet “Câu hỏi” theo mẫu Toán/Triết. Nếu tạo đề thất bại, các câu hỏi vừa nhập sẽ được xóa.</small>
+        <small>File .xlsx tối đa 10 MB; trang tính đầu tiên cần có câu hỏi theo mẫu Toán/Triết. Tên trang tính tùy ý. Nếu tạo đề thất bại, các câu hỏi vừa nhập sẽ được xóa.</small>
         {importError && <p className="login-error" role="alert">{importError}</p>}
         {importSuccess && <p className="success-message" role="status">{importSuccess}</p>}
       </form>
